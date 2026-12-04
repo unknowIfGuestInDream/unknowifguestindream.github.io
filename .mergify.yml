@@ -85,7 +85,7 @@ pull_request_rules:
           - test
   - name: Title Validator comment
     conditions:
-      - "status-failure=Title Validator"
+      - "check-failure=Title Validator"
       - "-closed"
       - "-merged"
     actions:
@@ -96,7 +96,7 @@ pull_request_rules:
           Please check [Contributing Guidelines](https://github.com/unknowIfGuestInDream/javafxTool/blob/master/CONTRIBUTING.md) for more information.
   - name: mergefreeze check comment
     conditions:
-      - "status-failure=mergefreeze"
+      - "check-failure=mergefreeze"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -108,7 +108,7 @@ pull_request_rules:
           The current code is frozen, please wait for the unfreeze to merge.
   - name: test check comment
     conditions:
-      - status-success=build-test (vite)
+      - check-success=build-test (vite)
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -120,7 +120,7 @@ pull_request_rules:
           Test build failed! please fix it.
   - name: GitGuardian check comment
     conditions:
-      - "status-failure=GitGuardian Security Checks"
+      - "check-failure=GitGuardian Security Checks"
       - author!=dependabot[bot]
       - author!=imgbot[bot]
       - "-closed"
@@ -145,10 +145,10 @@ pull_request_rules:
           Could you please fix them?
   - name: All check pass comment
     conditions:
-      - status-success=Title Validator
-      - status-success=GitGuardian Security Checks
-      - status-success=build-test (vite)
-      - status-success=Vercel
+      - check-success=Title Validator
+      - check-success=GitGuardian Security Checks
+      - check-success=build-test (vite)
+      - check-success=Vercel
       - "-closed"
       - "-draft"
       - "-conflict"
@@ -163,12 +163,12 @@ pull_request_rules:
       - author!=unknowIfGuestInDream
       - author!=dependabot[bot]
       - "#approved-reviews-by>=1"
-      - status-success=Title Validator
-      - status-success=GitGuardian Security Checks
-      - status-success=mergefreeze
-      - status-success=WIP
-      - status-success=build-test (vite)
-      - status-success=Vercel
+      - check-success=Title Validator
+      - check-success=GitGuardian Security Checks
+      - check-success=mergefreeze
+      - check-success=WIP
+      - check-success=build-test (vite)
+      - check-success=Vercel
       - label!=invalid
       - "-closed"
       - "-draft"
@@ -187,13 +187,13 @@ pull_request_rules:
   - name: Automatic merge
     conditions:
       - author=unknowIfGuestInDream
-      - status-success=Hound
-      - status-success=Title Validator
-      - status-success=GitGuardian Security Checks
-      - status-success=mergefreeze
-      - status-success=WIP
-      - status-success=build-test (vite)
-      - status-success=Vercel
+      - check-success=Hound
+      - check-success=Title Validator
+      - check-success=GitGuardian Security Checks
+      - check-success=mergefreeze
+      - check-success=WIP
+      - check-success=build-test (vite)
+      - check-success=Vercel
       - label!=invalid
       - "-closed"
       - "-draft"
@@ -205,7 +205,7 @@ pull_request_rules:
   - name: automatic merge for ImgBot pull requests
     conditions:
       - author=imgbot[bot]
-      - "-status-failure=Title Validator"
+      - "-check-failure=Title Validator"
       - "#approved-reviews-by>=1"
       - label!=invalid
       - "-closed"
